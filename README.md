@@ -1,6 +1,6 @@
 ## `some-sample`
 
-Build a runnable Java JAR and verify its greeting with Elide 1.7.0 and bundled JUnit.
+Build a runnable Java JAR and verify its greeting with Elide 1.7.0-rc.4 and bundled JUnit.
 
 ### Run it
 
