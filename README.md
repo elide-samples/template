@@ -1,6 +1,6 @@
 ## `some-sample`
 
-This is a sample codebase demonstrating features in the [Elide runtime](https://elide.dev).
+Build a runnable Java JAR and verify its greeting with Elide 1.7.0-rc.4 and bundled JUnit.
 
 ### Run it
 
@@ -9,8 +9,11 @@ Install Elide (see [elide.help](https://elide.help)), or use [mise](https://mise
 
 ```bash
 mise install
-elide build
-elide test
+elide install
+elide check --only types src/main/java
+elide build app
+elide test --coverage --report html,junit,lcov --report-dir .dev/reports/ci
+elide java -- -jar .dev/artifacts/jar/app/app.jar
 ```
 
 ### Issues
@@ -29,3 +32,8 @@ at your option.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as
 defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+
+### Local checks
+
+After `mise install`, run `mise exec -- hk install --mise` to enable the optional pre-commit hook.
+It formats staged source files and runs `elide check --only types src/main/java`.

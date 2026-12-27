@@ -8,11 +8,12 @@ This is an [Elide](https://elide.dev) sample. Elide's documentation lives at [el
 ```bash
 elide build                               # build the project
 elide test                                # run tests (node:test for JS/TS, JUnit for JVM)
-elide test --coverage --reporter=junit    # what CI runs
+elide test --coverage --report html,junit,lcov --report-dir .dev/reports/ci
 ```
 
-Reports land in `.dev/reports/tests/<language>/` (JUnit XML) and `.dev/reports/coverage/<language>/`. The Elide
-version is pinned in `mise.toml`; CI reads it from there.
+Run `elide install` and `elide check --only types src/main/java` before building. For CI results, inspect
+`.dev/reports/ci/reports.json`, `tests/junit.xml` and `coverage/lcov.info` under the same report directory.
+Default runs print their own report directory. CI reads the Elide version from `mise.toml`.
 
 ## Reporting issues
 
