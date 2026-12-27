@@ -37,6 +37,8 @@ jobs:
           channel: release
           installer: v2
           verify: 'true'
+      - name: Install Elide components
+        run: elide setup jvm hotspot
       - name: Install dependencies
         run: elide install
       - name: Check
