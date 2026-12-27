@@ -1,5 +1,10 @@
 amends "elide:project.pkl"
-
+import "elide:Jvm.pkl" as Jvm
 name = "some-sample"
-description = "A sample project"
-
+version = "1.0.0"
+artifacts {
+  ["app"] = (Jvm.jar()) {
+    name = "app"
+    options { entrypoint = "Hello" }
+  }
+}
