@@ -31,10 +31,12 @@ jobs:
         run: |
           python3 -c 'import tomllib; print("version=" + tomllib.load(open("mise.toml", "rb"))["tools"]["github:elide-dev/elide"]["version"])' >> "$GITHUB_OUTPUT"
       - name: Set up Elide
-        uses: elide-dev/setup-elide@10fbf30cebffd3538c428369950dc2094137f02b # v4.2.0
+        uses: elide-dev/setup-elide@885b57daa9d688d3b7bad0f42c816d45f3135f98 # v5.0.0
         with:
           version: ${{ steps.tools.outputs.version }}
           channel: release
+          installer: v2
+          verify: 'true'
       - name: Install dependencies
         run: elide install
       - name: Check
