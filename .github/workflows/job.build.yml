@@ -18,7 +18,7 @@ jobs:
       id-token: write # Authenticate report uploads to Codecov (OIDC).
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           disable-sudo: true
           egress-policy: audit
@@ -59,14 +59,14 @@ jobs:
           if-no-files-found: ignore
       - name: Report coverage
         if: ${{ !cancelled() && inputs.codecov && hashFiles('.dev/reports/ci/coverage/**') != '' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           fail_ci_if_error: true
           directory: .dev/reports/ci/coverage
       - name: Report test results
         if: ${{ !cancelled() && inputs.codecov && hashFiles('.dev/reports/ci/tests/**/*.xml') != '' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           fail_ci_if_error: true
