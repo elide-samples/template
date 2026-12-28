@@ -1,5 +1,7 @@
 amends "elide:project.pkl"
-import "elide:Jvm.pkl" as Jvm
+
+import "elide:jvm.pkl" as Jvm
+
 name = "some-sample"
 version = "1.0.0"
 artifacts {
